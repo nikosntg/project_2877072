@@ -1,0 +1,442 @@
+/* css/style.css
+   ------------------------------------------------------------
+   Κεντρικό stylesheet του UniPortal (Part A + Part B).
+   Περιλαμβάνει:
+   - Theme variables (χρώματα/σκιές/ακτίνες)
+   - Layout (container, sections)
+   - Navbar / Header
+   - Buttons
+   - Hero (background image)
+   - Gallery grid (εικόνες campus)
+   - Leaflet map container
+   - Footer
+   - Dropdown menu (Account)
+   - Responsive breakpoints
+   - Forms (Login/Register)
+   - Alerts (error/success)
+   - Small badges (pill)
+   ------------------------------------------------------------ */
+
+/*  THEME VARIABLES (CSS custom properties) */
+:root{
+  --bg:#0b1220;                 /* κύριο background */
+  --panel:#0f1a33;              /* "panel" background (αν χρειαστεί σε cards) */
+  --text:#eaf0ff;               /* βασικό χρώμα κειμένου */
+  --muted:#b9c4e6;              /* δευτερεύον/απαλό κείμενο */
+  --line: rgba(255,255,255,.12);/* γραμμές/borders */
+  --accent:#4f8cff;             /* κύριο accent (μπλε) */
+  --accent2:#65d6ad;            /* δεύτερο accent (πράσινο) */
+  --shadow: 0 10px 30px rgba(0,0,0,.35); /* κοινή σκιά */
+  --radius: 18px;               /* κοινή στρογγυλοποίηση */
+  --container: 1100px;          /* max πλάτος περιεχομένου */
+}
+
+/*  BASE RESET */
+*{ box-sizing:border-box; }     /* πιο προβλέψιμα πλάτη/ύψη */
+html,body{ margin:0; padding:0; }
+
+/*  BODY GLOBAL STYLES  */
+body{
+  /* system font stack (γρήγορο + καθαρό) */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* background: gradients + base color */
+  background:
+    radial-gradient(1000px 500px at 20% -10%, rgba(79,140,255,.25), transparent 60%),
+    radial-gradient(800px 400px at 90% 10%, rgba(101,214,173,.18), transparent 60%),
+    var(--bg);
+
+  color: var(--text);           /* βασικό χρώμα κειμένου */
+  line-height:1.5;              /* άνετη ανάγνωση */
+}
+
+/* Link defaults */
+a{ color:inherit; text-decoration:none; }
+
+/* Image defaults */
+img{ max-width:100%; display:block; }
+
+/* CONTAINER  */
+/* Κεντράρει το περιεχόμενο και κρατάει "max width" */
+.container{
+  width: min(var(--container), calc(100% - 2rem)); /* max 1100px, με padding 1rem δεξιά/αριστερά */
+  margin-inline: auto;                             /* κέντρο */
+}
+
+/*  HEADER / NAV  */
+/* Sticky header: μένει πάνω όσο κάνουμε scroll */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,18,32,.65);
+  backdrop-filter: blur(10px);        /* ωραίο "glass" effect */
+  border-bottom: 1px solid var(--line);
+}
+
+/* Nav layout: logo αριστερά, links δεξιά */
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 1rem;
+  padding: .9rem 0;
+}
+
+/* Brand: το "U" και το UniPortal */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+}
+
+/* Κυκλικό/τετράγωνο logo με gradient */
+.brand-mark{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color:#081022;
+  font-weight:900;
+}
+
+/* Κείμενο brand */
+.brand-text{
+  font-weight:800;
+  letter-spacing:.2px;
+}
+
+/* Links στο navbar */
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap: .8rem;
+  flex-wrap: wrap; /* επιτρέπει να "σπάσουν" σε μικρές οθόνες */
+}
+
+/* Style για τα <a> του navbar */
+.nav-links a{
+  color: var(--muted);
+  padding:.35rem .55rem;
+  border-radius: 12px;
+}
+
+.nav-links a:hover{
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+}
+
+/*  BUTTONS  */
+/* Κοινό base για primary/secondary */
+.btn-primary,
+.btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: .65rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  cursor:pointer;
+  white-space: nowrap; /* να μην σπάει σε 2 γραμμές */
+}
+
+/* Primary: έντονο gradient */
+.btn-primary{
+  background: linear-gradient(135deg, var(--accent), #2f6dff);
+  border-color: transparent;
+  color:#071022;
+  font-weight:800;
+}
+
+/* Secondary: “glass” κουμπί */
+.btn-secondary{
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+}
+
+/* μικρό hover/active animation */
+.btn-primary:hover,
+.btn-secondary:hover{ transform: translateY(-1px); }
+.btn-primary:active,
+.btn-secondary:active{ transform: translateY(0); }
+
+/* ================= HERO ================= */
+/* Hero section: τίτλος/intro με background image */
+.hero{
+  padding: 3.2rem 0 2.2rem;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(rgba(11,18,32,.70), rgba(11,18,32,.90)),
+    url("../images/college.jpg") center/cover no-repeat; /* main hero image */
+}
+
+/* Περιορίζει το hero κείμενο για καλύτερη ανάγνωση */
+.hero-content{
+  max-width: 70ch;
+}
+
+/* Hero title */
+.hero h1{
+  margin: 0 0 .7rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem); /* responsive font size */
+}
+
+/* Hero paragraph */
+.hero p{
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* Hero buttons row */
+.hero-buttons{
+  display:flex;
+  gap:.8rem;
+  flex-wrap: wrap;
+}
+
+/* = SECTIONS  */
+/* Κοινό padding για sections */
+.section{
+  padding: 2.2rem 0;
+}
+
+.section h2{
+  margin: 0 0 .6rem;
+  font-size: 1.6rem;
+}
+
+/* Description text κάτω από τίτλους */
+.section-text{
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  max-width: 90ch;
+}
+
+/* Προαιρετικό dark section (αν χρησιμοποιηθεί) */
+.section-dark{
+  background: rgba(255,255,255,.03);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/*  GALLERY  */
+/* Grid 4 στηλών για εικόνες campus */
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Card-like εμφάνιση για κάθε εικόνα */
+.gallery figure{
+  margin:0;
+  border-radius: var(--radius);
+  overflow:hidden;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  box-shadow: var(--shadow);
+}
+
+/* uniform ύψος + crop με object-fit */
+.gallery img{
+  width:100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.gallery figcaption{
+  padding: .7rem .8rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/*  MAP  */
+/* Container που "πιάνει" ο Leaflet χάρτης */
+#campusMap{
+  height: 380px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+/*  FOOTER  */
+.footer{
+  padding: 1.6rem 0 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  background: rgba(11,18,32,.55);
+}
+
+.footer p{
+  margin:0;
+  font-size: .95rem;
+}
+
+/*  DROPDOWN  */
+/* Wrapper για dropdown account menu */
+.dropdown{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Το κουμπί "Account" */
+.dropbtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.35rem;
+  padding: .55rem .85rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.dropbtn:hover{ transform: translateY(-1px); }
+.dropbtn:active{ transform: translateY(0); }
+
+/* Το dropdown panel (κρυφό by default) */
+.dropdown-content{
+  position: absolute;
+  right: 0;
+  top: calc(100% + .55rem);
+  min-width: 180px;
+  display: none;                 /* hidden until .open */
+  flex-direction: column;
+  gap: .25rem;
+  padding: .45rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(11,18,32,.92);
+  box-shadow: var(--shadow);
+  z-index: 50;
+}
+
+/* Links μέσα στο dropdown */
+.dropdown-content a{
+  padding: .55rem .7rem;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.dropdown-content a:hover{
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+}
+
+/* Όταν βάλουμε class open από JS, εμφανίζεται */
+.dropdown-content.open{
+  display: flex;
+}
+
+/* RESPONSIVE */
+/* Σε μικρότερα widths, η gallery γίνεται 2 στήλες */
+@media (max-width: 1100px){
+  .gallery{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Σε κινητό, η gallery γίνεται 1 στήλη και ο χάρτης μικραίνει */
+@media (max-width: 600px){
+  .gallery{
+    grid-template-columns: 1fr;
+  }
+
+  #campusMap{
+    height: 320px;
+  }
+}
+
+/*  FORMS (Login/Register)  */
+/* Card εμφάνιση για φόρμες */
+.form-card{
+  max-width: 520px;
+  margin-top: 1rem;
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.05);
+  box-shadow: var(--shadow);
+}
+
+/* Labels */
+.form-label{
+  display:block;
+  margin: .7rem 0 .35rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* Inputs/Selects */
+.form-input,
+.form-select{
+  width: 100%;
+  padding: .75rem .85rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(11,18,32,.55);
+  color: var(--text);
+  outline: none;
+}
+
+/* Placeholder color */
+.form-input::placeholder{
+  color: rgba(185,196,230,.65);
+}
+
+/* Focus state (πιο έντονο border + glow) */
+.form-input:focus,
+.form-select:focus{
+  border-color: rgba(79,140,255,.7);
+  box-shadow: 0 0 0 3px rgba(79,140,255,.18);
+}
+
+/* Κουμπί μέσα στη φόρμα */
+.form-btn{
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Βασικό alert box */
+.alert{
+  max-width: 520px;
+  margin-top: 1rem;
+  padding: .85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.05);
+  box-shadow: var(--shadow);
+}
+
+/* Error alert: κόκκινο */
+.alert-error{
+  border-color: rgba(255, 120, 120, .35);
+  background: rgba(255, 120, 120, .10);
+  color: #ffd6d6;
+}
+
+/* Success alert: πράσινο */
+.alert-success{
+  border-color: rgba(101, 214, 173, .35);
+  background: rgba(101, 214, 173, .10);
+  color: #d8fff0;
+}
+
+/* Μικρό badge π.χ. για κατάσταση “Enrolled” / “Pending” */
+.pill{
+  display:inline-block;
+  padding: .25rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: var(--muted);
+  font-size: .85rem;
+}
